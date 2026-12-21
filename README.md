@@ -20,6 +20,12 @@ Catatan teknis dari modul Laporan NEXTEAM: menulis XLSX dengan ZipArchive + XML,
 > Repo ini berisi **dokumentasi, ide, dan spesifikasi**. Implementasi kode menyusul
 > (lihat roadmap) - jadi jangan berharap bisa langsung dijalankan.
 
+## 📸 Preview
+
+![Ringkasan Spreadsheet Bridge](docs/preview-spreadsheet-bridge.png)
+
+<sub>Ringkasan visual dari README.</sub>
+
 ## Rencana Fitur
 
 - Struktur minimal file XLSX (zip + XML)
