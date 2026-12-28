@@ -52,6 +52,11 @@ $writer->close();
 - `fputcsv` dipanggil dengan `$escape = '\\'`. RFC 4180 tidak mengenal escape
   backslash; jika ingin perilaku standar, pertimbangkan `''`.
 - `open()` memakai mode `wb` (menimpa isi lama), bukan `ab` (append).
+- Constructor menulis BOM tanpa syarat untuk resource apa pun; jangan berikan
+  handle yang dibuka mode `ab`, karena BOM akan masuk ke tengah file.
+- `writeAll()` mengembalikan `count($rows)`, sedangkan nilai balik `fputcsv`
+  tidak diperiksa. Angka itu berarti jumlah baris yang dicoba, bukan yang
+  dipastikan tertulis (mis. saat disk penuh).
 - `close()` wajib dipanggil; handle tidak ditutup otomatis karena kelas ini
   tidak punya destructor.
 
@@ -59,5 +64,6 @@ $writer->close();
 
 - [ ] File ditutup dengan `close()` setelah selesai
 - [ ] Teks dari user ditulis lewat `CsvWriter`, bukan `fputcsv` langsung
+- [ ] Handle yang diberikan ke constructor adalah file baru (mode `wb`), bukan `ab`
 - [ ] Angka negatif diuji dulu di Excel sebelum dipakai di laporan
 - [ ] BOM diperhitungkan bila file dibaca ulang oleh program lain
