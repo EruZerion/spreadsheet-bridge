@@ -87,11 +87,13 @@ salah. Matikan secara eksplisit:
 $previous = libxml_use_internal_errors(true);
 $dom = new DOMDocument();
 $dom->loadXML($xml, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
+libxml_clear_errors();
+libxml_use_internal_errors($previous); // kembalikan status global
 ```
 
 - `LIBXML_NONET` mencegah akses jaringan selama parsing.
-- PHP 8 ke atas menonaktifkan entity substitution secara default, tetapi jangan
-  bergantung pada default: jangan pernah memanggil `LIBXML_NOENT`.
+- Sejak PHP 8.0 entity eksternal tidak dimuat secara default, tetapi jangan
+  bergantung pada default: jangan pernah memakai `LIBXML_NOENT`.
 - Batasi panjang teks sel setelah parsing (mis. 32 KB per sel).
 
 ## 5. Membaca CSV dari Upload
